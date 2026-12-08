@@ -4,16 +4,434 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Central de Utilidades</title>
+
+  <!-- Importação da fonte Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="container">
-    <h1>Central de Utilidades</h1>
-    <p>Ferramentas simples e práticas para resolver situações do dia a dia.</p>
-    <button onclick="iniciarSistema()">Executar Ferramentas</button>
+
+  <!-- CABEÇALHO -->
+  <header class="cabecalho">
+    <div class="cabecalho-conteudo">
+      <div class="logo" onclick="mostrarTela('tela-inicial')">
+        <img src="img/logo-calculadora.png" alt="Logo Central de Utilidades" class="logo-img">
+        <div class="logo-texto">
+          <span>Central de</span>
+          <strong>Utilidades</strong>
+        </div>
+      </div>
+
+      <nav class="menu-nav">
+        <a href="#tela-inicial" onclick="mostrarTela('tela-inicial'); return false;">Início</a>
+        <a href="#ferramentas" onclick="mostrarTela('tela-inicial', 'ferramentas'); return false;">Ferramentas</a>
+        <a href="#tela-sobre" onclick="mostrarTela('tela-sobre'); return false;">Sobre</a>
+        <a href="#tela-faq" onclick="mostrarTela('tela-faq'); return false;">Perguntas Frequentes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="area-principal">
+
+    <!-- ==================== TELA INICIAL ==================== -->
+    <section id="tela-inicial">
+      <!-- Topo em duas colunas -->
+      <div class="hero-container">
+        <div class="hero-texto">
+          <p class="hero-etiqueta">
+            CONHEÇA A <span class="etiqueta-amarela">FERRAMENTA</span>
+          </p>
+          <h1>Central de Utilidades</h1>
+          <p class="hero-descricao">
+            Ferramentas simples e práticas para resolver situações do dia a dia.
+          </p>
+
+          <a href="#ferramentas" class="btn-ferramentas">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            Ferramentas
+          </a>
+        </div>
+
+        <!-- Ilustração principal exportada do Figma -->
+        <div class="hero-ilustracao">
+          <img src="img/ilustracao-calculadora.png" alt="Ilustração de uma calculadora com símbolos matemáticos">
+        </div>
+      </div>
+
+      <!-- Barra divisória bicolor -->
+      <div class="barra-bicolor">
+        <div class="parte-azul"></div>
+        <div class="parte-amarela"></div>
+      </div>
+
+      <!-- Seção de Serviços com Cards Sobrepostos -->
+      <div class="secao-servicos" id="ferramentas">
+        <div class="faixa-azul-servicos">
+          <div class="faixa-azul-conteudo">
+            <span>SERVIÇOS:</span>
+            <h2>Conheça as ferramentas<br>disponíveis:</h2>
+          </div>
+        </div>
+
+        <div class="grid-cards-sobrepostos">
+          <article class="card-ferramenta-inicial">
+            <img src="img/icone-desconto.png" alt="Ícone Calculadora de Descontos" class="icone-card-img">
+            <h3>Calculadora de Descontos</h3>
+            <p>Descubra quanto você economiza em uma compra.</p>
+            <button type="button" class="btn-azul btn-card" onclick="mostrarTela('ferramenta-descontos')">
+              Calcular Desconto
+            </button>
+          </article>
+
+          <article class="card-ferramenta-inicial">
+            <img src="img/icone-parcelas.png" alt="Ícone Calculadora de Parcelas" class="icone-card-img">
+            <h3>Calculadora de Parcelas</h3>
+            <p>Calcule o valor das parcelas de uma compra.</p>
+            <button type="button" class="btn-azul btn-card" onclick="mostrarTela('ferramenta-parcelas')">
+              Calcular Parcelas
+            </button>
+          </article>
+
+          <article class="card-ferramenta-inicial">
+            <img src="img/icone-investimentos.png" alt="Ícone Simulador de Investimentos" class="icone-card-img">
+            <h3>Simulador de Investimentos</h3>
+            <p>Simule o crescimento de um investimento ao longo do tempo.</p>
+            <button type="button" class="btn-azul btn-card" onclick="mostrarTela('ferramenta-investimentos')">
+              Simular Investimento
+            </button>
+          </article>
+
+          <article class="card-ferramenta-inicial">
+            <img src="img/icone-divisor.png" alt="Ícone Divisor de Despesas" class="icone-card-img">
+            <h3>Divisor de Despesas</h3>
+            <p>Descubra quanto cada pessoa deve pagar em uma conta compartilhada.</p>
+            <button type="button" class="btn-azul btn-card" onclick="mostrarTela('ferramenta-divisor')">
+              Dividir Despesas
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1. CALCULADORA DE DESCONTOS ==================== -->
+    <section id="ferramenta-descontos" class="fundo-azul-ferramenta oculto">
+      <div class="card-painel-creme">
+        <button type="button" class="btn-voltar" onclick="mostrarTela('tela-inicial')">
+          ← Voltar para as ferramentas
+        </button>
+
+        <div class="grid-duas-colunas">
+          <form id="form-descontos" class="coluna-formulario">
+            <h2>Calculadora de Descontos</h2>
+            <p class="subtitulo">Descubra quanto você economiza em uma compra.</p>
+
+            <label for="desc-preco">Preço Original (R$)</label>
+            <input type="number" id="desc-preco" step="0.01" placeholder="Ex: 200.00">
+
+            <label for="desc-percentual">Desconto (%)</label>
+            <input type="number" id="desc-percentual" step="0.01" placeholder="Ex: 15">
+
+            <p id="erro-descontos" class="mensagem-erro"></p>
+
+            <button type="submit" class="btn-azul btn-largo">Calcular Descontos</button>
+          </form>
+
+          <div class="coluna-resultado">
+            <div class="resultado-topo">
+              <span>Resultado</span>
+              <img src="img/icone-desconto.png" alt="" class="resultado-icone-img">
+            </div>
+            <div class="resultado-corpo">
+              <div class="linha-res">
+                <span>Preço Original:</span>
+                <strong id="res-desc-original">R$ 0,00</strong>
+              </div>
+              <div class="linha-res">
+                <span>Desconto (<span id="res-desc-taxa">0</span>%):</span>
+                <strong id="res-desc-economizado">R$ 0,00</strong>
+              </div>
+              <div class="linha-destaque">
+                <span>Preço Final:</span>
+                <strong id="res-desc-final">R$ 0,00</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. CALCULADORA DE PARCELAS ==================== -->
+    <section id="ferramenta-parcelas" class="fundo-azul-ferramenta oculto">
+      <div class="card-painel-creme">
+        <button type="button" class="btn-voltar" onclick="mostrarTela('tela-inicial')">
+          ← Voltar para as ferramentas
+        </button>
+
+        <div class="grid-duas-colunas">
+          <form id="form-parcelas" class="coluna-formulario">
+            <h2>Calculadora de Parcelas</h2>
+            <p class="subtitulo">Calcule o valor das parcelas de uma compra.</p>
+
+            <label for="parc-total">Valor Total da Compra (R$)</label>
+            <input type="number" id="parc-total" step="0.01" placeholder="Ex: 1200.00">
+
+            <label for="parc-qtd">Quantidade de parcelas</label>
+            <input type="number" id="parc-qtd" step="1" placeholder="Ex: 6">
+
+            <p id="erro-parcelas" class="mensagem-erro"></p>
+
+            <button type="submit" class="btn-azul btn-largo">Calcular Parcelas</button>
+          </form>
+
+          <div class="coluna-resultado">
+            <div class="resultado-topo">
+              <span>Resultado</span>
+              <img src="img/icone-parcelas.png" alt="" class="resultado-icone-img">
+            </div>
+            <div class="resultado-corpo">
+              <div class="linha-res">
+                <span>Valor Total:</span>
+                <strong id="res-parc-total">R$ 0,00</strong>
+              </div>
+              <div class="linha-res">
+                <span>Quantidade Parcelas:</span>
+                <strong id="res-parc-qtd">0</strong>
+              </div>
+              <div class="linha-destaque">
+                <span>Valor de cada parcela:</span>
+                <strong id="res-parc-valor">R$ 0,00</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SIMULADOR DE INVESTIMENTOS ==================== -->
+    <section id="ferramenta-investimentos" class="fundo-azul-ferramenta oculto">
+      <div class="card-painel-creme">
+        <button type="button" class="btn-voltar" onclick="mostrarTela('tela-inicial')">
+          ← Voltar para as ferramentas
+        </button>
+
+        <div class="grid-duas-colunas">
+          <form id="form-investimentos" class="coluna-formulario">
+            <h2>Simulador de Investimentos</h2>
+            <p class="subtitulo">Simule o crescimento de um investimento ao longo do tempo.</p>
+
+            <label for="inv-inicial">Investimento inicial (R$)</label>
+            <input type="number" id="inv-inicial" step="0.01" placeholder="Ex: 1000.00">
+
+            <label for="inv-aporte">Aporte mensal (R$)</label>
+            <input type="number" id="inv-aporte" step="0.01" placeholder="Ex: 200.00">
+
+            <label for="inv-taxa">Taxa de rendimento mensal (%)</label>
+            <input type="number" id="inv-taxa" step="0.01" placeholder="Ex: 1">
+
+            <label for="inv-meses">Período (meses)</label>
+            <input type="number" id="inv-meses" step="1" placeholder="Ex: 12">
+
+            <p id="erro-investimentos" class="mensagem-erro"></p>
+
+            <button type="submit" class="btn-azul btn-largo">Simular Investimento</button>
+          </form>
+
+          <div class="coluna-resultado">
+            <div class="resultado-topo">
+              <span>Resultado</span>
+              <img src="img/icone-investimentos.png" alt="" class="resultado-icone-img">
+            </div>
+            <div class="resultado-corpo">
+              <div class="linha-res">
+                <span>Total investido:</span>
+                <strong id="res-inv-total">R$ 0,00</strong>
+              </div>
+              <div class="linha-res">
+                <span>Rendimento obtido:</span>
+                <strong id="res-inv-rendimento">R$ 0,00</strong>
+              </div>
+              <div class="linha-destaque">
+                <span>Saldo Final</span>
+                <strong id="res-inv-final">R$ 0,00</strong>
+              </div>
+              <div class="info-extra">
+                <span class="icone-info">i</span>
+                <div id="res-inv-detalhes">
+                  Informe os dados ao lado e clique em Simular Investimento.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. DIVISOR DE DESPESAS ==================== -->
+    <section id="ferramenta-divisor" class="fundo-azul-ferramenta oculto">
+      <div class="card-painel-creme">
+        <button type="button" class="btn-voltar" onclick="mostrarTela('tela-inicial')">
+          ← Voltar para as ferramentas
+        </button>
+
+        <div class="grid-duas-colunas">
+          <div class="coluna-formulario">
+            <h2>Divisor de Despesas</h2>
+            <p class="subtitulo">Descubra quanto cada pessoa deve pagar em uma conta compartilhada.</p>
+
+            <div class="grupo-adicionar">
+              <div>
+                <label for="div-descricao">Descrição da despesa</label>
+                <input type="text" id="div-descricao" placeholder="Ex: Almoço">
+              </div>
+              <div>
+                <label for="div-valor">Valor (R$)</label>
+                <input type="number" id="div-valor" step="0.01" placeholder="Ex: 80.00">
+              </div>
+              <button type="button" id="btn-adicionar-despesa" class="btn-adicionar" title="Adicionar despesa">
+                + Adicionar
+              </button>
+            </div>
+
+            <div class="caixa-lista">
+              <span class="titulo-lista">Despesas incluídas</span>
+              <ul id="lista-despesas" class="lista-itens">
+                <li class="lista-vazia">Nenhuma despesa adicionada ainda.</li>
+              </ul>
+            </div>
+
+            <label for="div-pessoas" class="label-centralizado">Quantidade de Pessoas</label>
+            <input type="number" id="div-pessoas" step="1" value="4" min="1" class="input-centralizado">
+
+            <p id="erro-divisor" class="mensagem-erro"></p>
+
+            <button type="button" id="btn-dividir" class="btn-azul btn-largo">
+              Dividir Despesas
+            </button>
+          </div>
+
+          <div class="coluna-resultado">
+            <div class="resultado-topo">
+              <span>Resultado</span>
+              <img src="img/icone-divisor.png" alt="" class="resultado-icone-img">
+            </div>
+            <div class="resultado-corpo">
+              <div class="linha-res">
+                <span>Total das despesas:</span>
+                <strong id="res-div-total">R$ 0,00</strong>
+              </div>
+              <div class="linha-res">
+                <span>Quantidade de pessoas:</span>
+                <strong id="res-div-pessoas">0</strong>
+              </div>
+              <div class="linha-destaque">
+                <span>Valor por pessoa:</span>
+                <strong id="res-div-por-pessoa">R$ 0,00</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TELA SOBRE (ABRE PELA NAVBAR) ==================== -->
+    <section id="tela-sobre" class="fundo-azul-ferramenta oculto">
+      <div class="card-painel-creme">
+        <button type="button" class="btn-voltar" onclick="mostrarTela('tela-inicial')">
+          ← Voltar para o início
+        </button>
+
+        <p class="hero-etiqueta">
+          SOBRE O <span class="etiqueta-amarela">PROJETO</span>
+        </p>
+        <h2>Central de Utilidades</h2>
+        <p class="sobre-texto">
+          A <strong>Central de Utilidades</strong> é uma aplicação Web criada para reunir, em um único lugar, ferramentas práticas para resolver cálculos financeiros e situações comuns do dia a dia. Com uma interface leve e responsiva, permite simular compras, planejar investimentos e dividir contas compartilhadas diretamente pelo navegador.
+        </p>
+
+        <div class="grid-pilares">
+          <div class="card-pilar">
+            <strong>⚡ Rapidez</strong>
+            <span>Resultados instantâneos sem precisar abrir planilhas ou vários aplicativos.</span>
+          </div>
+          <div class="card-pilar">
+            <strong>🎯 Precisão</strong>
+            <span>Validação automática dos dados para evitar valores negativos ou inválidos.</span>
+          </div>
+          <div class="card-pilar">
+            <strong>🔒 Privacidade</strong>
+            <span>Todo o cálculo roda localmente no seu navegador, sem salvar seus dados em servidores.</span>
+          </div>
+        </div>
+
+        <div class="info-extra">
+          <span class="icone-info">i</span>
+          <div>
+            Desenvolvido por <strong>Larissa Costa</strong> — Projeto Integrador de Programação Web I | Técnico em Informática para Internet – IF Sudeste, Campus Barbacena - MG.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TELA PERGUNTAS FREQUENTES (ABRE PELA NAVBAR) ==================== -->
+    <section id="tela-faq" class="fundo-azul-ferramenta oculto">
+      <div class="card-painel-creme">
+        <button type="button" class="btn-voltar" onclick="mostrarTela('tela-inicial')">
+          ← Voltar para o início
+        </button>
+
+        <p class="hero-etiqueta">
+          TIRE SUAS <span class="etiqueta-amarela">DÚVIDAS</span>
+        </p>
+        <h2>Perguntas Frequentes</h2>
+        <p class="subtitulo">Clique sobre uma pergunta para visualizar a resposta.</p>
+
+        <div class="lista-faq">
+          <details class="item-faq" open>
+            <summary>O uso da Central de Utilidades é gratuito e exige cadastro?</summary>
+            <p>Totalmente gratuito e aberto. Não é necessário criar conta, fazer login nem instalar nenhum programa — basta acessar e utilizar qualquer ferramenta.</p>
+          </details>
+
+          <details class="item-faq">
+            <summary>A Calculadora de Parcelas considera cobrança de juros?</summary>
+            <p>Não. A ferramenta calcula o parcelamento sem juros, dividindo o valor total da compra em partes iguais conforme a quantidade de parcelas informada.</p>
+          </details>
+
+          <details class="item-faq">
+            <summary>Como o Simulador de Investimentos calcula o rendimento?</summary>
+            <p>O simulador trabalha com juros compostos mensais: a cada mês, aplica a taxa de rendimento sobre o saldo acumulado e, ao final do mês, soma o valor do aporte mensal.</p>
+          </details>
+
+          <details class="item-faq">
+            <summary>Posso remover um item errado no Divisor de Despesas?</summary>
+            <p>Sim. Cada gasto adicionado aparece na lista com descrição e valor. Ao clicar no ícone de exclusão ao lado do item, ele é removido e o total e o valor por pessoa são recalculados automaticamente.</p>
+          </details>
+
+          <details class="item-faq">
+            <summary>Meus dados ficam salvos se eu fechar ou atualizar a página?</summary>
+            <p>Não. Por segurança e privacidade, todas as informações existem apenas durante a sua navegação atual e são limpas assim que a página é fechada ou recarregada.</p>
+          </details>
+
+          <details class="item-faq">
+            <summary>Consigo usar as ferramentas pelo celular?</summary>
+            <p>Sim. O layout foi construído de forma responsiva para se adaptar automaticamente a telas de computadores, tablets e smartphones.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- O script fica no final do body para o HTML carregar antes dos prompts -->
+  <!-- RODAPÉ -->
+  <footer class="rodape">
+    <p>© 2026 - Central de Utilidades</p>
+  </footer>
+
   <script src="script.js"></script>
 </body>
 </html>
